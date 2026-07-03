@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Products</h1>
+    <form action="upload/{{id}}" method="post">
+        {% csrf_token %}
+        <input type="text" name="name1">
+        <input type="text" name="cost1">
+        <button>submit</button>
+    </form>
+    <br>
+    {% for p in products %}
+
+        {{p.id}} <br>
+        {{p.name}} <br>
+        {{p.cost}} <br>
+        <a href="delete/{{p.id}}"><button>delete</button></a>
+        <a href="edit/{{p.id}}"><button>edit</button></a>
+        <hr>
+
+    {% endfor %}
+</body>
+</html>
